@@ -1,0 +1,92 @@
+{% load shop_tags %}
+<style>
+    footer {
+        background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+        color: white;
+        padding: 40px 20px;
+        margin-top: 60px;
+        border-top: 4px solid var(--accent);
+        box-shadow: 0 -4px 30px var(--shadow-md);
+    }
+    
+    .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .footer-brand-icon {
+        background: white;
+        color: var(--primary);
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 18px;
+    }
+    
+    .footer-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .footer-info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        opacity: 0.95;
+    }
+    
+    .footer-stat {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+</style>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-brand">
+            <span class="footer-brand-icon">B</span>
+            <span>Byte Mart</span>
+        </div>
+        <p style="opacity: 0.9; margin-bottom: 8px;">&copy; {% now "Y" %} Byte Mart. All rights reserved.</p>
+        <p style="font-size: 14px; opacity: 0.8;">Your trusted tech marketplace</p>
+        
+        <div class="footer-info">
+            <div class="footer-info-item">
+                <span>📦</span>
+                <span class="footer-stat">{% total_products %} Products Available</span>
+            </div>
+            <div class="footer-info-item">
+                <span>🚀</span>
+                <span class="footer-stat">Fast Delivery</span>
+            </div>
+            <div class="footer-info-item">
+                <span>💯</span>
+                <span class="footer-stat">Quality Guaranteed</span>
+            </div>
+        </div>
+    </div>
+</footer>

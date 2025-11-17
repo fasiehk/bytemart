@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - Byte Mart{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        max-width: 550px;
+        margin: 60px auto;
+        padding: 0 30px;
+    }
+    
+    .auth-card {
+        background: white;
+        border-radius: 32px;
+        padding: 50px 40px;
+        box-shadow: 0 20px 60px var(--shadow-lg);
+        border: 1px solid rgba(253, 186, 116, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .auth-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .auth-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 20px;
+        box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+        animation: iconFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes iconFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(5deg);
+        }
+    }
+    
+    .auth-header h2 {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+    
+    .auth-header p {
+        color: var(--text);
+        opacity: 0.7;
+        font-size: 16px;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #E5E7EB;
+        border-radius: 16px;
+        font-size: 15px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #F9FAFB;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+    }
+    
+    .form-control::placeholder {
+        color: #9CA3AF;
+    }
+    
+    .error-messages {
+        background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        color: #991B1B;
+        padding: 16px 20px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        font-weight: 500;
+        border-left: 4px solid #DC2626;
+    }
+    
+    .success-messages {
+        background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+        color: #166534;
+        padding: 16px 20px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        font-weight: 500;
+        border-left: 4px solid #16A34A;
+    }
+    
+    .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0 0;
+    }
+    
+    .errorlist li {
+        color: #DC2626;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 4px 0;
+    }
+    
+    .helptext {
+        font-size: 12px;
+        color: var(--text);
+        opacity: 0.6;
+        margin-top: 6px;
+        display: block;
+        line-height: 1.5;
+    }
+    
+    .password-requirements {
+        background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+        padding: 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border-left: 4px solid var(--accent);
+    }
+    
+    .password-requirements h4 {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 8px;
+    }
+    
+    .password-requirements ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .password-requirements li {
+        font-size: 12px;
+        color: var(--text);
+        opacity: 0.7;
+        padding: 4px 0;
+        padding-left: 20px;
+        position: relative;
+    }
+    
+    .password-requirements li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: bold;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, var(--buttons) 0%, var(--secondary) 100%);
+        color: white;
+        border: none;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 24px rgba(255, 122, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-submit::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    .btn-submit:hover::before {
+        left: 100%;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(255, 122, 0, 0.4);
+    }
+    
+    .btn-submit:active {
+        transform: translateY(-2px);
+    }
+    
+    .auth-footer {
+        text-align: center;
+        padding: 24px 0 0;
+        border-top: 2px solid rgba(253, 186, 116, 0.2);
+    }
+    
+    .auth-footer p {
+        color: var(--text);
+        opacity: 0.7;
+        font-size: 15px;
+    }
+    
+    .auth-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .auth-footer a:hover {
+        color: var(--secondary);
+        text-decoration: underline;
+    }
+    
+    .back-home {
+        text-align: center;
+        margin-top: 24px;
+    }
+    
+    .back-home a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        opacity: 0.7;
+        transition: all 0.3s ease;
+    }
+    
+    .back-home a:hover {
+        opacity: 1;
+        color: var(--primary);
+    }
+    
+    @media (max-width: 640px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🚀</div>
+            <h2>Join Byte Mart</h2>
+            <p>Create your account to start shopping</p>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}error-messages{% else %}success-messages{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="post" action="{% url 'register' %}">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username *</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.username.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email Address *</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.email.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.first_name.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.last_name.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="password-requirements">
+                <h4>Password Requirements:</h4>
+                <ul>
+                    <li>At least 8 characters long</li>
+                    <li>Cannot be too similar to your username</li>
+                    <li>Must contain letters and numbers</li>
+                </ul>
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.password1.id_for_label }}">Password *</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.password1.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.password2.id_for_label }}">Confirm Password *</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.password2.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{% url 'login' %}">Sign In</a></p>
+        </div>
+    </div>
+    
+    <div class="back-home">
+        <a href="{% url 'home' %}">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}

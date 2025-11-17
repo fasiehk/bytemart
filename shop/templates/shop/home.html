@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+{% load shop_tags %}
+
+{% block title %}Home - Byte Mart - Your Tech Marketplace{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+        color: white;
+        text-align: center;
+        padding: 100px 40px;
+        border-radius: 32px;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 60px var(--shadow-lg);
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(253, 186, 116, 0.3) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) scale(1);
+        }
+        50% {
+            transform: translateY(-20px) scale(1.05);
+        }
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero-section h1 {
+        font-size: 64px;
+        margin-bottom: 24px;
+        font-weight: 800;
+        line-height: 1.1;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hero-section p {
+        font-size: 22px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 18px 48px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 16px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    
+    .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    
+    .btn-primary {
+        background: white;
+        color: var(--primary);
+    }
+    
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+    
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Welcome Card */
+    .welcome-card {
+        text-align: center;
+        padding: 40px;
+        background: white;
+        border-radius: 24px;
+        margin-bottom: 60px;
+        box-shadow: 0 8px 32px var(--shadow);
+        border: 1px solid rgba(253, 186, 116, 0.2);
+    }
+    
+    .welcome-card h3 {
+        color: var(--primary);
+        font-size: 32px;
+        margin-bottom: 12px;
+        font-weight: 700;
+    }
+    
+    .welcome-card p {
+        color: var(--text);
+        font-size: 18px;
+        opacity: 0.8;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 60px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 40px 32px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 8px 32px var(--shadow);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(253, 186, 116, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 48px var(--shadow-md);
+    }
+    
+    .stat-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+    }
+    
+    .stat-number {
+        font-size: 56px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 12px;
+        line-height: 1;
+    }
+    
+    .stat-label {
+        font-size: 18px;
+        color: var(--text);
+        font-weight: 500;
+        opacity: 0.8;
+    }
+    
+    /* Section Title */
+    .section-title {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 48px;
+        text-align: center;
+        color: var(--text);
+        position: relative;
+        padding-bottom: 20px;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        border-radius: 10px;
+    }
+    
+    /* Featured Products */
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 32px;
+        margin-bottom: 48px;
+    }
+    
+    .product-card {
+        background: white;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 8px 32px var(--shadow);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(253, 186, 116, 0.2);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .product-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .product-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 60px var(--shadow-lg);
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 260px;
+        overflow: hidden;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+    }
+    
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover .product-image img {
+        transform: scale(1.1);
+    }
+    
+    .product-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--text);
+        min-height: 56px;
+        line-height: 1.4;
+    }
+    
+    .product-price {
+        font-size: 28px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    
+    .btn-view-product {
+        padding: 14px 28px;
+        background: linear-gradient(135deg, var(--buttons) 0%, var(--secondary) 100%);
+        color: white;
+        border: none;
+        border-radius: 14px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+        display: block;
+        margin-top: auto;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-view-product:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(255, 122, 0, 0.4);
+    }
+    
+    .view-all-container {
+        text-align: center;
+        margin-top: 48px;
+    }
+    
+    .btn-view-all {
+        padding: 18px 64px;
+        background: linear-gradient(135deg, var(--buttons) 0%, var(--secondary) 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 16px;
+        font-size: 18px;
+        font-weight: 600;
+        display: inline-block;
+        box-shadow: 0 8px 24px rgba(255, 122, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-view-all:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(255, 122, 0, 0.4);
+    }
+    
+    /* Features Section */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+        margin: 60px 0;
+    }
+    
+    .feature-card {
+        text-align: center;
+        padding: 48px 32px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 8px 32px var(--shadow);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(253, 186, 116, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 48px var(--shadow-md);
+    }
+    
+    .feature-icon {
+        font-size: 64px;
+        margin-bottom: 24px;
+        display: block;
+        filter: drop-shadow(0 4px 8px var(--shadow));
+    }
+    
+    .feature-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 16px;
+    }
+    
+    .feature-description {
+        color: var(--text);
+        line-height: 1.8;
+        font-size: 16px;
+        opacity: 0.8;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 42px;
+        }
+        
+        .hero-section p {
+            font-size: 18px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+        }
+        
+        .featured-grid,
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    {# Hero Section #}
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to Byte Mart</h1>
+            <p>Discover premium tech products at unbeatable prices. Your journey to the perfect purchase starts here!</p>
+            <div class="hero-buttons">
+                <a href="{% url 'products' %}" class="btn btn-primary">Explore Products</a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="btn btn-secondary">Join Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    {# Welcome Message #}
+    {% if user.is_authenticated %}
+        <div class="welcome-card">
+            <h3>👋 Welcome back, {{ user.username }}!</h3>
+            <p>Ready to discover amazing products? Check out our latest arrivals below.</p>
+        </div>
+    {% else %}
+        <div class="welcome-card">
+            <h3>🛍️ Start Your Shopping Journey</h3>
+            <p>Join thousands of satisfied customers. Create your account today and unlock exclusive deals!</p>
+        </div>
+    {% endif %}
+    
+    {# Stats Section #}
+    <div class="stats-section">
+        <div class="stat-card">
+            <span class="stat-icon">📦</span>
+            <div class="stat-number">{{ total_products }}</div>
+            <div class="stat-label">Products Available</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <div class="stat-number">{{ in_stock_count }}</div>
+            <div class="stat-label">In Stock Now</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🕐</span>
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support Available</div>
+        </div>
+    </div>
+    
+    {# Featured Products #}
+    {% if featured_products %}
+        <h2 class="section-title">✨ Featured Products</h2>
+        <div class="featured-grid">
+            {% for product in featured_products %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.id %}" style="text-decoration: none; color: inherit;">
+                        {% if product.image %}
+                            <div class="product-image">
+                                <img src="{{ product.image }}" alt="{{ product.name }}">
+                            </div>
+                        {% endif %}
+                        <div class="product-name">{{ product.name }}</div>
+                    </a>
+                    <div class="product-price">${{ product.price|format_price }}</div>
+                    <a href="{% url 'product_detail' product.id %}" class="btn-view-product">View Details →</a>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="view-all-container">
+            <a href="{% url 'products' %}" class="btn-view-all">View All Products →</a>
+        </div>
+    {% endif %}
+    
+    {# Features Section #}
+    <h2 class="section-title">Why Choose Byte Mart?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="feature-icon">🚚</span>
+            <div class="feature-title">Fast Delivery</div>
+            <div class="feature-description">Lightning-fast shipping to your doorstep. Track your order in real-time.</div>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">💯</span>
+            <div class="feature-title">Quality Assured</div>
+            <div class="feature-description">Every product is handpicked and quality-checked by our expert team.</div>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🔒</span>
+            <div class="feature-title">Secure Payments</div>
+            <div class="feature-description">Your transactions are protected with bank-level encryption.</div>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">💬</span>
+            <div class="feature-title">24/7 Support</div>
+            <div class="feature-description">Our dedicated support team is always ready to help you.</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
